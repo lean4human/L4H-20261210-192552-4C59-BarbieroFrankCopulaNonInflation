@@ -24,6 +24,30 @@
           "value": "该猜想考察，将两个均匀坐标各自离散化并按连续整数评分后，潜在秩相关系数的绝对值能否始终作为评分的总体 Pearson 相关系数绝对值的上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The product CDF includes zero parameter. Both correlations then vanish. Finite cut ties and the endpoint one have marginal probability zero. The upper bound accommodates equality.",
+        "correspondence": {
+          "conclusion": "The population Pearson correlation of the ordinal scores has absolute value at most the absolute population Pearson correlation of the two uniform coordinates.",
+          "correspondence": "The Lean law uses the given joint CDF and uniform marginal pushforwards. Counting the cuts strictly below a coordinate agrees almost surely with assigning its journal category.",
+          "definitions": "Section 1 gives the Frank joint CDF and the latent Spearman–Pearson identity. Sections 2.1 and 3.3 give the cuts and the consecutive score convention.",
+          "hypotheses": "A bivariate Frank law at an arbitrary real parameter, uniform latent coordinates and two separately chosen finite nonempty increasing lists of interior cuts.",
+          "reviewer": "site-review-I1WsfmATo3n1OBh62qra64nashrxBQN6gG60Ga1jD2Q",
+          "scope": "This is the general magnitude question posed in §2.2 and restated in §5. The additional limiting-cases qualification in §5 has no specified standalone equality locus.",
+          "source_statement": "The version of record states the unnumbered conjecture in §2.2 paragraph 17 and restates the absolute-magnitude bound in §5 paragraph 1."
+        },
+        "dependencies": "The target uses Mathlib measure theory, covariance and variance with local definitions of the Frank CDF and scores. The fixed upstream negation is a later proof reference.",
+        "domains": "The parameter ranges over the reals. The joint probability measure is on the real plane and has both marginals uniform on the unit interval. Each threshold set may have its own positive finite cardinality.",
+        "evidence": {
+          "audit_sha256": "53fba1144eb0191b8722ceb1f2de293bf8f675b8b1176c1939b027badc8a2bee",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dbaf1bccb084664259934615a41f91eb3b2d5d52860dadc428f37c6a3f22121a"
+        },
+        "nonvacuity": "The independent uniform joint law and one interior cut per coordinate furnish an admissible instance. Every admissible margin has at least two positive-probability categories and positive variance.",
+        "preparer": "site-publication-819eb3d1df94a1fcf934585549ff11a6d6cf5b35",
+        "reviewer": "site-review-I1WsfmATo3n1OBh62qra64nashrxBQN6gG60Ga1jD2Q",
+        "source_sha256": "7afdbfdeb9484ad79fe3e197f96b6e9c436d13f709c5f3e7b3fd2b741deed409",
+        "target_digest": "8957a01f4ca3ce5d669faa282f8294a32c3654d6f52aa08dc2ecc7920f1f3c11"
+      },
       "source": {
         "authors": [
           "Alessandro Barbiero"
@@ -34,7 +58,7 @@
         "revision": "819eb3d1df94a1fcf934585549ff11a6d6cf5b35",
         "sha256": "7afdbfdeb9484ad79fe3e197f96b6e9c436d13f709c5f3e7b3fd2b741deed409"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8957a01f4ca3ce5d669faa282f8294a32c3654d6f52aa08dc2ecc7920f1f3c11"
     }
   }
