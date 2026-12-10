@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-192552-4C59-BarbieroFrankCopulaNonInflation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T\\in\\mathbb R$ and let $(U,V)$ have the bivariate Frank copula law with parameter $T$ and uniform margins on $[0,1]$. Choose any two finite, nonempty, strictly increasing lists of interior thresholds, one for each coordinate. Let $Q(U)$ and $R(V)$ be the corresponding ordinal scores, coded by consecutive integers starting at $1$. Barbiero conjectured that the following holds for every such parameter and pair of lists.\n\n$$\\left|\\operatorname{Corr}(Q(U),R(V))\\right|\\le \\left|\\operatorname{Corr}(U,V)\\right|.$$",
+          "title": "Barbiero’s non-inflation conjecture for ordinal discretization of the Frank copula",
+          "value": "The conjecture asks whether a single latent rank correlation always bounds the magnitude of the population Pearson correlation obtained after separately discretizing the two uniform coordinates into consecutively scored categories."
+        },
+        "zh": {
+          "statement": "设 $T\\in\\mathbb R$，$(U,V)$ 服从参数为 $T$ 的二元弗兰克 Copula 联合分布，两个边缘分布均为 $[0,1]$ 上的均匀分布。对两个坐标各选一列有限、非空、严格递增的内阈值，分别以从 $1$ 开始的连续整数为各类别评分，得到 $Q(U)$ 和 $R(V)$。Barbiero 猜想对每个参数及每对阈值列均有\n\n$$\\left|\\operatorname{Corr}(Q(U),R(V))\\right|\\le \\left|\\operatorname{Corr}(U,V)\\right|.$$",
+          "title": "弗兰克 Copula 有序离散化的相关系数绝对值不增猜想",
+          "value": "该猜想考察，将两个均匀坐标各自离散化并按连续整数评分后，潜在秩相关系数的绝对值能否始终作为评分的总体 Pearson 相关系数绝对值的上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alessandro Barbiero"
+        ],
+        "locator": "2.2 Impact of discretization on correlation in the Frank copula, paragraph 17 (HTML #Sec4) and §5, paragraph 1 (HTML #Sec14). “The numerical evidence presented above strongly suggests that discretization of the Frank copula cannot inflate linear correlation, a property analogous to the extremal property of the Gaussian distribution. At present, however, this remains a conjecture, since a general theoretical proof has not been obtained.”",
+        "path": "README.md",
+        "prior_credit": "Alessandro Barbiero posed the conjecture in the 2026 journal article. TrureTuring’s pinned theorem D5.S3.Analytic.Probability.FrankCopula.BarbieroNonInflationRefutation.result refutes the universal magnitude bound at $T=20\\log 2$ using the same 16-category margin on both sides. Its ordinal Pearson correlation exceeds $9194/10000$ and its positive latent Pearson correlation is below $919/1000$, giving an increase greater than $1/2500$. The equality cases remain outside the scope of this refutation.",
+        "revision": "819eb3d1df94a1fcf934585549ff11a6d6cf5b35",
+        "sha256": "7afdbfdeb9484ad79fe3e197f96b6e9c436d13f709c5f3e7b3fd2b741deed409"
+      },
+      "state": "preparing",
+      "target_digest": "8957a01f4ca3ce5d669faa282f8294a32c3654d6f52aa08dc2ecc7920f1f3c11"
+    }
+  }
 }
