@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T\\in\\mathbb R$ and let $(U,V)$ have the bivariate Frank copula law with parameter $T$ and uniform margins on $[0,1]$.",
+      "id": "frank-law",
+      "lean_fragment": "private def isFrank (T : ℝ) (μ : Measure (ℝ × ℝ)) : Prop :=\n  μ.map Prod.fst = uniform ∧ μ.map Prod.snd = uniform ∧\n    ∀ u ∈ unit, ∀ v ∈ unit, μ (Iic u ×ˢ Iic v) = ENNReal.ofReal (cdf T u v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $u,v\\in[0,1]$ the joint cumulative distribution function is given by\n\n$$\nC_T(u,v)=\n\\begin{cases}\nuv, & T=0,\\\\[6pt]\n-\\dfrac{1}{T}\\log\\!\\left(1-\\dfrac{(1-e^{-Tu})(1-e^{-Tv})}{1-e^{-T}}\\right), & T\\ne 0.\n\\end{cases}\n$$",
+      "id": "cdf-branches",
+      "lean_fragment": "private def unit : Set ℝ := Icc 0 1\n\nprivate noncomputable def uniform : Measure ℝ := volume.restrict unit\n\nprivate noncomputable def w (x : ℝ) : ℝ := 1 - Real.exp (-x)\n\nprivate noncomputable def denominator (T u v : ℝ) : ℝ := w T - w (T*u) * w (T*v)\n\nprivate noncomputable def cdf (T u v : ℝ) : ℝ :=\n  if T = 0 then u * v else -Real.log (denominator T u v / w T) / T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write the threshold lists as $0<a_1<\\cdots<a_m<1$ and $0<b_1<\\cdots<b_n<1$, where $m,n\\ge 1$ may differ.",
+      "id": "thresholds",
+      "lean_fragment": "    ∀ (s t : Finset ℕ) (a b : ℕ → ℝ), s.Nonempty → t.Nonempty →\n      StrictMonoOn a (↑s : Set ℕ) → StrictMonoOn b (↑t : Set ℕ) →\n      (∀ j ∈ s, a j ∈ Ioo (0 : ℝ) 1) → (∀ j ∈ t, b j ∈ Ioo (0 : ℝ) 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $Q(u)=1+\\#\\{i\\in\\{1,\\ldots,m\\}\\mid a_i<u\\}$ and $R(v)=1+\\#\\{j\\in\\{1,\\ldots,n\\}\\mid b_j<v\\}$. Uniform margins make either endpoint convention at a threshold equivalent almost surely.",
+      "id": "ordinal-scores",
+      "lean_fragment": "private noncomputable def below {Ω : Type*} (s : Set Ω) : Ω → ℝ := s.indicator 1\n\nprivate def coordinate (first : Bool) (p : ℝ × ℝ) : ℝ := if first then p.1 else p.2\n\nprivate def lowerEvent (first : Bool) (x : ℝ) : Set (ℝ × ℝ) := coordinate first ⁻¹' Iic x\n\nprivate noncomputable def score (s : Finset ℕ) (threshold : ℕ → ℝ) (first : Bool) (p : ℝ × ℝ) : ℝ :=\n  (1 + s.card : ℝ) - (∑ j ∈ s, below (lowerEvent first (threshold j))) p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\operatorname{Corr}$ denotes population Pearson correlation. The latent correlation $\\operatorname{Corr}(U,V)$ is the copula’s Spearman $\\rho_S$.",
+      "id": "population-correlation",
+      "lean_fragment": "private noncomputable def pearson {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (f g : Ω → ℝ) : ℝ :=\n  covariance f g μ / (Real.sqrt (variance f μ) * Real.sqrt (variance g μ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\left|\\operatorname{Corr}(Q(U),R(V))\\right|\\le \\left|\\operatorname{Corr}(U,V)\\right|.$$",
+      "id": "magnitude-bound",
+      "lean_fragment": "      |pearson μ (score s a true) (score t b false)| ≤\n        |pearson μ Prod.fst Prod.snd|\n\ndef wishpool_target_prop : Prop := claim",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-819eb3d1df94a1fcf934585549ff11a6d6cf5b35",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the magnitude bound for every real bivariate Frank parameter and every pair of finite nondegenerate ordinal margins with consecutive integer scores.",
+      "credit": "Alessandro Barbiero posed the conjecture in his 2026 journal article, §2.2 paragraph 17 and §5 paragraph 1. TrureTuring’s pinned result refutes the magnitude bound with a sixteen-category example.",
+      "motivation": "Barbiero’s conjecture asks whether the latent Spearman correlation controls the magnitude of the Pearson correlation after both coordinates are scored as ordinal variables.",
+      "statement": "Let $T\\in\\mathbb R$ and let $(U,V)$ have the bivariate Frank copula law with parameter $T$ and uniform margins on $[0,1]$. Choose any two finite, nonempty, strictly increasing lists of interior thresholds, one for each coordinate. Let $Q(U)$ and $R(V)$ be the corresponding ordinal scores, coded by consecutive integers starting at $1$. Barbiero conjectured that the following holds for every such parameter and pair of lists.\n\n$$\\left|\\operatorname{Corr}(Q(U),R(V))\\right|\\le \\left|\\operatorname{Corr}(U,V)\\right|.$$",
+      "title": "Barbiero’s non-inflation conjecture for ordinal discretization of the Frank copula"
+    },
+    "zh": {
+      "contribution": "冻结命题覆盖任意实数的二元弗兰克参数和两边各自选取的有限非退化有序边缘，评分采用从一开始的连续整数。",
+      "credit": "Alessandro Barbiero 在 2026 年期刊论文第 2.2 节第 17 段和第 5 节首段提出该猜想。TrureTuring 的固定声明以每边十六类的反例否证绝对值上界。",
+      "motivation": "Barbiero 的猜想考察两个潜在均匀坐标经有序评分后，评分的总体 Pearson 相关系数绝对值是否始终受潜在 Spearman 相关系数绝对值控制。",
+      "statement": "设 $T\\in\\mathbb R$，$(U,V)$ 服从参数为 $T$ 的二元弗兰克 Copula 联合分布，两个边缘分布均为 $[0,1]$ 上的均匀分布。对两个坐标各选一列有限、非空、严格递增的内阈值，分别以从 $1$ 开始的连续整数为各类别评分，得到 $Q(U)$ 和 $R(V)$。Barbiero 猜想对每个参数及每对阈值列均有\n\n$$\\left|\\operatorname{Corr}(Q(U),R(V))\\right|\\le \\left|\\operatorname{Corr}(U,V)\\right|.$$",
+      "title": "弗兰克 Copula 有序离散化的相关系数绝对值不增猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-192552-4C59-BarbieroFrankCopulaNonInflation",
+  "review_scope": {
+    "boundary_cases": "The product CDF includes zero parameter. Both correlations then vanish. Finite cut ties and the endpoint one have marginal probability zero. The upper bound accommodates equality.",
+    "correspondence": {
+      "conclusion": "The population Pearson correlation of the ordinal scores has absolute value at most the absolute population Pearson correlation of the two uniform coordinates.",
+      "correspondence": "The Lean law uses the given joint CDF and uniform marginal pushforwards. Counting the cuts strictly below a coordinate agrees almost surely with assigning its journal category.",
+      "definitions": "Section 1 gives the Frank joint CDF and the latent Spearman–Pearson identity. Sections 2.1 and 3.3 give the cuts and the consecutive score convention.",
+      "hypotheses": "A bivariate Frank law at an arbitrary real parameter, uniform latent coordinates and two separately chosen finite nonempty increasing lists of interior cuts.",
+      "reviewer": "site-review-I1WsfmATo3n1OBh62qra64nashrxBQN6gG60Ga1jD2Q",
+      "scope": "This is the general magnitude question posed in §2.2 and restated in §5. The additional limiting-cases qualification in §5 has no specified standalone equality locus.",
+      "source_statement": "The version of record states the unnumbered conjecture in §2.2 paragraph 17 and restates the absolute-magnitude bound in §5 paragraph 1."
+    },
+    "dependencies": "The target uses Mathlib measure theory, covariance and variance with local definitions of the Frank CDF and scores. The fixed upstream negation is a later proof reference.",
+    "domains": "The parameter ranges over the reals. The joint probability measure is on the real plane and has both marginals uniform on the unit interval. Each threshold set may have its own positive finite cardinality.",
+    "nonvacuity": "The independent uniform joint law and one interior cut per coordinate furnish an admissible instance. Every admissible margin has at least two positive-probability categories and positive variance.",
+    "preparer": "site-publication-819eb3d1df94a1fcf934585549ff11a6d6cf5b35",
+    "reviewer": "site-review-I1WsfmATo3n1OBh62qra64nashrxBQN6gG60Ga1jD2Q",
+    "source_sha256": "7afdbfdeb9484ad79fe3e197f96b6e9c436d13f709c5f3e7b3fd2b741deed409",
+    "target_digest": "8957a01f4ca3ce5d669faa282f8294a32c3654d6f52aa08dc2ecc7920f1f3c11"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alessandro Barbiero"
+    ],
+    "locator": "2.2 Impact of discretization on correlation in the Frank copula, paragraph 17 (HTML #Sec4) and §5, paragraph 1 (HTML #Sec14). “The numerical evidence presented above strongly suggests that discretization of the Frank copula cannot inflate linear correlation, a property analogous to the extremal property of the Gaussian distribution. At present, however, this remains a conjecture, since a general theoretical proof has not been obtained.”",
+    "path": "README.md",
+    "prior_credit": "Alessandro Barbiero posed the conjecture in the 2026 journal article. TrureTuring’s pinned theorem D5.S3.Analytic.Probability.FrankCopula.BarbieroNonInflationRefutation.result refutes the universal magnitude bound at $T=20\\log 2$ using the same 16-category margin on both sides. Its ordinal Pearson correlation exceeds $9194/10000$ and its positive latent Pearson correlation is below $919/1000$, giving an increase greater than $1/2500$. The equality cases remain outside the scope of this refutation.",
+    "revision": "819eb3d1df94a1fcf934585549ff11a6d6cf5b35",
+    "sha256": "7afdbfdeb9484ad79fe3e197f96b6e9c436d13f709c5f3e7b3fd2b741deed409"
+  },
+  "source_digest": "7afdbfdeb9484ad79fe3e197f96b6e9c436d13f709c5f3e7b3fd2b741deed409",
+  "sources": {
+    "README.md": {
+      "sha256": "7afdbfdeb9484ad79fe3e197f96b6e9c436d13f709c5f3e7b3fd2b741deed409"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Log.Deriv\nimport Mathlib.Algebra.Order.Floor.Ring\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.MeasureTheory.Integral.Prod\nimport Mathlib.Probability.Moments.Variance\n\nopen MeasureTheory Set ProbabilityTheory\nopen scoped ENNReal BigOperators\n\nprivate def unit : Set ℝ := Icc 0 1\n\nprivate noncomputable def uniform : Measure ℝ := volume.restrict unit\n\nprivate noncomputable def w (x : ℝ) : ℝ := 1 - Real.exp (-x)\n\nprivate noncomputable def denominator (T u v : ℝ) : ℝ := w T - w (T*u) * w (T*v)\n\nprivate noncomputable def cdf (T u v : ℝ) : ℝ :=\n  if T = 0 then u * v else -Real.log (denominator T u v / w T) / T\n\nprivate noncomputable def pearson {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (f g : Ω → ℝ) : ℝ :=\n  covariance f g μ / (Real.sqrt (variance f μ) * Real.sqrt (variance g μ))\n\nprivate noncomputable def below {Ω : Type*} (s : Set Ω) : Ω → ℝ := s.indicator 1\n\nprivate def coordinate (first : Bool) (p : ℝ × ℝ) : ℝ := if first then p.1 else p.2\n\nprivate def lowerEvent (first : Bool) (x : ℝ) : Set (ℝ × ℝ) := coordinate first ⁻¹' Iic x\n\nprivate noncomputable def score (s : Finset ℕ) (threshold : ℕ → ℝ) (first : Bool) (p : ℝ × ℝ) : ℝ :=\n  (1 + s.card : ℝ) - (∑ j ∈ s, below (lowerEvent first (threshold j))) p\n\nprivate def isFrank (T : ℝ) (μ : Measure (ℝ × ℝ)) : Prop :=\n  μ.map Prod.fst = uniform ∧ μ.map Prod.snd = uniform ∧\n    ∀ u ∈ unit, ∀ v ∈ unit, μ (Iic u ×ˢ Iic v) = ENNReal.ofReal (cdf T u v)\n\n/-- Population Pearson correlation cannot increase in magnitude when both coordinates of a\nbivariate Frank copula are scored by consecutive, equally spaced integer categories. -/\ndef claim : Prop :=\n  ∀ (T : ℝ) (μ : Measure (ℝ × ℝ)) [IsProbabilityMeasure μ], isFrank T μ →\n    ∀ (s t : Finset ℕ) (a b : ℕ → ℝ), s.Nonempty → t.Nonempty →\n      StrictMonoOn a (↑s : Set ℕ) → StrictMonoOn b (↑t : Set ℕ) →\n      (∀ j ∈ s, a j ∈ Ioo (0 : ℝ) 1) → (∀ j ∈ t, b j ∈ Ioo (0 : ℝ) 1) →\n      |pearson μ (score s a true) (score t b false)| ≤\n        |pearson μ Prod.fst Prod.snd|\n\ndef wishpool_target_prop : Prop := claim\n",
+    "state": "preparing",
+    "target_digest": "8957a01f4ca3ce5d669faa282f8294a32c3654d6f52aa08dc2ecc7920f1f3c11"
+  },
+  "target_id": "proposition"
+}
