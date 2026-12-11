@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The marginal laws put no mass on the two endpoints, and the zero parameter is included by the product CDF.",
+      "clause": "frank-law",
+      "conclusion": "Both the latent coordinates and their two discretizations are evaluated under this same joint law.",
+      "definitions": "The pushforwards along Prod.fst and Prod.snd are both volume restricted to the closed unit interval. Lower rectangles determine the joint CDF on that square.",
+      "dependencies": "The law predicate uses measure pushforward, lower-rectangle measures, ENNReal.ofReal and the locally defined Frank CDF.",
+      "hypotheses": "The IsProbabilityMeasure instance supplies total mass one and isFrank fixes the two marginal laws and the lower-rectangle values.",
+      "nonvacuity": "The product of two uniform marginal laws supplies the zero-parameter example. The pinned sixteen-category counterexample records a positive-parameter example.",
+      "quantifiers": "The claim ranges over every real parameter and every probability law on the real coordinate plane satisfying isFrank.",
+      "scope_and_credit": "Barbiero’s §1 defines the bivariate model for all real parameters and §2.1 applies it to the two coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product branch covers independence exactly at zero. The nonzero branch applies with either sign and the CDF includes the edges of the closed square.",
+      "clause": "cdf-branches",
+      "conclusion": "The nonzero branch is the journal’s negative logarithm divided by the parameter, and the zero branch gives the product of the coordinates.",
+      "definitions": "For nonzero T, denominator T u v divided by w T is 1 minus the product of w(Tu) and w(Tv) divided by w T. Here w(x) is one minus exp of negative x.",
+      "dependencies": "The expression uses Mathlib Real.exp and Real.log, ordinary real arithmetic, and the interval definition unit.",
+      "hypotheses": "The rectangle coordinates lie in the unit square. In the nonzero branch w T is nonzero because exp is injective and exp of zero is one.",
+      "nonvacuity": "The restricted Lebesgue measure on the unit interval has total mass one, and its product realizes the CDF at zero.",
+      "quantifiers": "The CDF formula is imposed for each pair of real inputs in the closed unit interval at every real parameter.",
+      "scope_and_credit": "Barbiero §1 equation (1) supplies the nonzero branch and the second prose paragraph supplies the zero limit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One interior threshold gives two categories. Strict inequalities exclude repeated cuts, endpoint cuts and categories of zero probability.",
+      "clause": "thresholds",
+      "conclusion": "Every allowed pair of finite nondegenerate ordinal margins from §2.1 is represented, including margins with different category counts.",
+      "definitions": "Sorting a finite set of natural indices in increasing order gives a list. StrictMonoOn makes its values a strictly increasing threshold list.",
+      "dependencies": "The target expresses the list constraints with Finset.Nonempty, StrictMonoOn and Ioo. Values outside the finite sets play no role.",
+      "hypotheses": "Each set is nonempty and every indexed threshold is strictly between zero and one. The two sets and functions are chosen independently.",
+      "nonvacuity": "A singleton set with threshold one half is admissible on either margin. Positive lengths of successive intervals give positive category probabilities.",
+      "quantifiers": "The quantifier takes two arbitrary finite sets and two threshold functions, each used on its own set of indices.",
+      "scope_and_credit": "Barbiero §2.1 paragraphs 3–4 allow separately assigned margins with supports of sizes m₁ and m₂.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a cut, Lean counts the cut only once the coordinate exceeds it, while the journal switches categories at equality. Every tie occurs in a finite union of null events.",
+      "clause": "ordinal-scores",
+      "conclusion": "The resulting scores are consecutive integers starting at one and agree almost surely with the journal’s half-open interval scores.",
+      "definitions": "Subtracting the sum of indicators of coordinate ≤ threshold from one plus the number of thresholds counts precisely the thresholds strictly below the coordinate.",
+      "dependencies": "The local below indicator and lowerEvent via Iic determine the score. Coordinate selects the appropriate projection.",
+      "hypotheses": "Each indexed threshold is interior, the index sets are finite, and uniform marginals give each threshold tie probability zero.",
+      "nonvacuity": "Under a uniform margin the first and last categories both have positive probability because the extreme cuts are interior.",
+      "quantifiers": "The first score uses the first coordinate and its thresholds. The second score uses the second coordinate and its own thresholds.",
+      "scope_and_credit": "Barbiero §2.1 supplies the quantile cuts and §3.3 specifies that the Pearson comparisons use consecutive integer scores.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the independent law both population correlations vanish. The uniform latent variances and the nondegenerate score variances are positive there as well.",
+      "clause": "population-correlation",
+      "conclusion": "The right side of the inequality is the absolute value of the latent Spearman correlation, represented by Pearson correlation of the coordinates.",
+      "definitions": "The function pearson is covariance divided by the product of the square roots of the two variances. Section 1 defines copula Spearman rho as Pearson correlation of its uniform coordinates.",
+      "dependencies": "The target uses Mathlib covariance, variance and Real.sqrt. The correspondence uses the paper’s correlation definition in §1 paragraph 6.",
+      "hypotheses": "The latent coordinates are bounded almost surely by their uniform marginals, and the ordinal scores are bounded by their finite category counts.",
+      "nonvacuity": "Each uniform coordinate has variance one twelfth. The score on each margin takes at least two distinct values on sets of positive probability.",
+      "quantifiers": "Population Pearson correlation is evaluated for the latent coordinates and for their ordinal scores under the same probability measure.",
+      "scope_and_credit": "The latent identity is attributed to Barbiero’s formulation in §1. The target concerns Pearson correlations for the scoring adopted in §3.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound permits equality, including at the independence parameter. The conclusion’s additional limiting-cases remark has no specified standalone equality locus.",
+      "clause": "magnitude-bound",
+      "conclusion": "The ≤ direction registers the stated non-inflation conjecture as a positive proposition. The pinned result has type ¬ claim and refutes that proposition.",
+      "definitions": "On the left is the absolute correlation of the two scores. On the right is the absolute correlation of the two real coordinate projections.",
+      "dependencies": "The concluding inequality uses the local pearson and score definitions. wishpool_target_prop is the transparent alias for the universal claim.",
+      "hypotheses": "The conclusion applies once the Frank law, probability measure and two finite interior threshold conditions all hold.",
+      "nonvacuity": "The pinned result supplies a concrete conforming Frank probability law with two sixteen-category scores and a certified strict increase.",
+      "quantifiers": "The bound is required for every Frank law at every real parameter and for every admissible pair of threshold lists.",
+      "scope_and_credit": "Barbiero §2.2 paragraph 17 and §5 paragraph 1 state the magnitude bound. TrureTuring’s fixed result receives credit for the later formal refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dbaf1bccb084664259934615a41f91eb3b2d5d52860dadc428f37c6a3f22121a",
+  "repository": "lean4human/L4H-20261210-192552-4C59-BarbieroFrankCopulaNonInflation",
+  "reviewer_operation": "site-review-I1WsfmATo3n1OBh62qra64nashrxBQN6gG60Ga1jD2Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The target covers Barbiero’s entire unnumbered magnitude question. Section 1 fixes the real parameter, CDF at zero and away from zero, and the Pearson definition of latent Spearman rho. Sections 2.1 and 3.3 determine the two nondegenerate ordinal margins, the threshold convention up to null sets, and the consecutive score labels. Section 2.2 and the conclusion fix the universal comparison in absolute value. The conclusion’s additional qualification on limiting equality has no specified standalone equality locus. The fixed strict counterexample settles the magnitude question and also falsifies its conjunction with that qualification.",
+  "source_digest": "7afdbfdeb9484ad79fe3e197f96b6e9c436d13f709c5f3e7b3fd2b741deed409",
+  "target_id": "proposition"
+}
